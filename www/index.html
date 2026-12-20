@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-inline'; style-src 'self' 'unsafe-inline';" />
+  <title>SavingPlanner - วางแผนการออม</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>วางแผนการออม</h1>
+        <p class="subtitle">ติดตามเป้าหมายและยอดออมรายวันบนเครื่องของคุณ</p>
+      </div>
+      <span class="badge" id="goalCountBadge">0 เป้า</span>
+    </header>
+
+    <section class="summary-grid" aria-label="สรุปยอดออม">
+      <div class="summary-card">
+        <span class="summary-label">ออมแล้วรวม</span>
+        <strong class="summary-value" id="totalSaved">0 ฿</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">เป้าหมายรวม</span>
+        <strong class="summary-value" id="totalTarget">0 ฿</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">ความคืบหน้ารวม</span>
+        <strong class="summary-value" id="totalPercent">0%</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>สร้างเป้าหมายการออมใหม่</h2>
+      <form id="goalForm">
+        <div class="field">
+          <label for="goalName">ชื่อเป้าหมาย</label>
+          <input type="text" id="goalName" placeholder="เช่น โน้ตบุ๊ก, กองทุนฉุกเฉิน, ทริปเชียงใหม่" required />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="goalTarget">ยอดเป้าหมาย (บาท)</label>
+            <input type="number" id="goalTarget" min="1" step="any" placeholder="10000" required />
+          </div>
+          <div class="field">
+            <label for="goalDays">ระยะเวลา (วัน)</label>
+            <input type="number" id="goalDays" min="1" step="1" placeholder="30" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="goalInitial">ยอดเริ่มต้นที่มีแล้ว (บาท - ไม่บังคับ)</label>
+          <input type="number" id="goalInitial" min="0" step="any" placeholder="0" />
+        </div>
+        <button type="submit" class="btn btn-primary">+ เพิ่มเป้าหมาย</button>
+      </form>
+    </section>
+
+    <section id="goalsContainer" class="goals-list"></section>
+
+    <section class="card backup-card">
+      <h2>สำรองและกู้คืนข้อมูล (JSON)</h2>
+      <div class="backup-actions">
+        <button type="button" class="btn btn-secondary" onclick="exportBackup()">ส่งออก JSON</button>
+        <button type="button" class="btn btn-secondary" onclick="triggerImport()">นำเข้า JSON</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" style="display:none" onchange="importBackup(event)" />
+      </div>
+      <textarea id="backupBox" rows="4" placeholder="กด 'ส่งออก JSON' เพื่อดูหรือคัดลอกข้อมูลสำรอง หรือวาง JSON แล้วกดนำเข้า"></textarea>
+      <button type="button" class="btn btn-outline" onclick="importFromTextarea()">นำเข้าจากกล่องข้อความด้านบน</button>
+    </section>
+  </div>
+
+  <script src="cordova.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
