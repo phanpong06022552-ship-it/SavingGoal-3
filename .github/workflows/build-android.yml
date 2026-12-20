@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -25,24 +25,21 @@ jobs:
           java-version: "17"
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
-      - name: Install npm dependencies
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Ensure Android platform is added
-        run: |
-          if [ ! -d "platforms/android" ]; then
-            npx cordova platform add android@13.0.0 --no-telemetry
-          fi
+      - name: Add Android platform
+        run: npx cordova platform add android@13.0.0 --no-telemetry
 
-      - name: Build Debug APK
+      - name: Build Android Debug APK
         run: npx cordova build android --debug --no-telemetry
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: saving-planner-apk
+          name: saving-goal-apk
           path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: warn
