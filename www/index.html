@@ -3,38 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GoalTracker</title>
+  <title>ProgressTracker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <h1>GoalTracker</h1>
-      <p>บันทึกเป้าหมายและรายการความคืบหน้า</p>
+  <main class="wrap">
+    <header class="top-box">
+      <h1>ProgressTracker</h1>
+      <p>ติดตามความคืบหน้าของเป้าหมาย</p>
     </header>
 
-    <section class="card">
-      <h2>สร้างเป้าหมาย</h2>
-      <form id="goalForm">
-        <label for="titleInput">ชื่อเป้าหมาย</label>
-        <input id="titleInput" type="text" placeholder="เช่น อ่านหนังสือ 12 เล่ม, ฝึกเขียนโค้ด" required />
+    <section class="panel">
+      <h2>เพิ่มเป้าหมายใหม่</h2>
+      <form id="createForm">
+        <label for="titleField">ชื่อเป้าหมาย</label>
+        <input id="titleField" type="text" placeholder="เช่น อ่านหนังสือ 10 บท, ซ้อมดนตรี" required />
 
-        <label for="targetInput">ค่าเป้าหมายรวม</label>
-        <input id="targetInput" type="number" min="1" step="any" placeholder="100" required />
+        <label for="totalField">จำนวนเป้าหมายรวม</label>
+        <input id="totalField" type="number" min="1" step="1" placeholder="10" required />
 
-        <button type="submit" class="btn primary">เพิ่มเป้าหมาย</button>
+        <button type="submit" class="btn main-btn">บันทึกเป้าหมาย</button>
       </form>
     </section>
 
-    <section id="listArea" class="list"></section>
+    <section id="itemsContainer" class="items-list"></section>
 
-    <section class="card">
-      <h2>สำรอง / นำเข้าข้อมูล (JSON)</h2>
-      <div class="row">
-        <button type="button" class="btn secondary" onclick="exportData()">ส่งออก JSON</button>
-        <button type="button" class="btn secondary" onclick="importData()">นำเข้า JSON</button>
+    <section class="panel">
+      <h2>สำรองหรือนำเข้า JSON</h2>
+      <div class="btn-row">
+        <button type="button" class="btn sub-btn" onclick="exportJsonData()">ส่งออก JSON</button>
+        <button type="button" class="btn sub-btn" onclick="importJsonData()">นำเข้า JSON</button>
       </div>
-      <textarea id="jsonArea" rows="5" placeholder='[{"id":"1","title":"อ่านหนังสือ","target":10,"done":2}]'></textarea>
+      <textarea id="jsonInput" rows="5" placeholder='[{"id":"1","title":"อ่านหนังสือ","total":10,"completed":3}]'></textarea>
     </section>
   </main>
 
