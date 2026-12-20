@@ -1,9 +1,9 @@
-const STORAGE_KEY = "goal_tracker_data_v1";
-let records = loadRecords();
+const STORE_KEY = "progress_tracker_goals_v1";
+let goalItems = loadSavedGoals();
 
-function loadRecords() {
+function loadSavedGoals() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed : [];
   } catch (_) {
@@ -11,86 +11,86 @@ function loadRecords() {
   }
 }
 
-function saveRecords() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+function persistGoals() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(goalItems));
 }
 
-function escapeHtml(text) {
-  return String(text)
+function sanitizeText(str) {
+  return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
 
-document.getElementById("goalForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  const titleEl = document.getElementById("titleInput");
-  const targetEl = document.getElementById("targetInput");
+document.getElementById("createForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const titleEl = document.getElementById("titleField");
+  const totalEl = document.getElementById("totalField");
 
   const title = titleEl.value.trim();
-  const target = Number(targetEl.value);
+  const total = Number(totalEl.value);
 
-  if (!title || !Number.isFinite(target) || target <= 0) return;
+  if (!title || !Number.isFinite(total) || total <= 0) return;
 
-  records.unshift({
+  goalItems.unshift({
     id: String(Date.now()),
     title,
-    target,
-    done: 0
+    total,
+    completed: 0
   });
 
-  saveRecords();
-  renderRecords();
+  persistGoals();
+  drawGoals();
   titleEl.value = "";
-  targetEl.value = "";
+  totalEl.value = "";
 });
 
-function incrementProgress(id) {
-  const input = document.getElementById("inc-" + id);
+function addStep(id) {
+  const input = document.getElementById("step-" + id);
   if (!input) return;
-  const delta = Number(input.value);
-  if (!Number.isFinite(delta) || delta <= 0) return;
+  const amount = Number(input.value);
+  if (!Number.isFinite(amount) || amount <= 0) return;
 
-  const item = records.find((r) => r.id === id);
-  if (!item) return;
+  const targetGoal = goalItems.find((g) => g.id === id);
+  if (!targetGoal) return;
 
-  item.done = Number(item.done || 0) + delta;
+  targetGoal.completed = Number(targetGoal.completed || 0) + amount;
   input.value = "";
-  saveRecords();
-  renderRecords();
+  persistGoals();
+  drawGoals();
 }
 
-function removeItem(id) {
-  records = records.filter((r) => r.id !== id);
-  saveRecords();
-  renderRecords();
+function deleteItem(id) {
+  goalItems = goalItems.filter((g) => g.id !== id);
+  persistGoals();
+  drawGoals();
 }
 
-function renderRecords() {
-  const area = document.getElementById("listArea");
-  if (!records.length) {
-    area.innerHTML = '<div class="card empty">ยังไม่มีเป้าหมาย</div>';
+function drawGoals() {
+  const container = document.getElementById("itemsContainer");
+  if (!goalItems.length) {
+    container.innerHTML = '<div class="panel empty-msg">ยังไม่มีเป้าหมายในรายการ</div>';
     return;
   }
 
-  area.innerHTML = records
-    .map((r) => {
-      const done = Number(r.done) || 0;
-      const target = Math.max(1, Number(r.target) || 1);
-      const pct = Math.min(100, Math.max(0, (done / target) * 100));
+  container.innerHTML = goalItems
+    .map((g) => {
+      const completed = Number(g.completed) || 0;
+      const total = Math.max(1, Number(g.total) || 1);
+      const percent = Math.min(100, Math.max(0, (completed / total) * 100));
 
       return (
-        '<div class="card">' +
-        '  <div class="item-top">' +
-        '    <h3 class="item-title">' + escapeHtml(r.title) + "</h3>" +
-        '    <button type="button" class="btn danger" onclick="removeItem(\'' + r.id + "')\">ลบ</button>" +
+        '<div class="panel">' +
+        '  <div class="card-head">' +
+        '    <h3 class="card-title">' + sanitizeText(g.title) + "</h3>" +
+        '    <button type="button" class="btn del-btn" onclick="deleteItem(\'' + g.id + "')\">ลบ</button>" +
         "  </div>" +
-        '  <p class="item-status">' + done + " / " + target + " (" + pct.toFixed(0) + "%)</p>" +
-        '  <div class="progress-track"><div class="progress-fill" style="width:' + pct.toFixed(0) + '%"></div></div>' +
-        '  <div class="row">' +
-        '    <input type="number" id="inc-' + r.id + '" min="0.01" step="any" placeholder="เพิ่มความคืบหน้า" />' +
-        '    <button type="button" class="btn primary small" onclick="incrementProgress(\'' + r.id + "')\">เพิ่ม</button>" +
+        '  <p class="card-meta">' + completed + " / " + total + " (" + percent.toFixed(0) + "%)</p>" +
+        '  <div class="meter"><div class="meter-fill" style="width:' + percent.toFixed(0) + '%"></div></div>' +
+        '  <div class="step-row">' +
+        '    <input type="number" id="step-' + g.id + '" min="0.01" step="any" placeholder="เพิ่มความคืบหน้า" />' +
+        '    <button type="button" class="btn main-btn mini-btn" onclick="addStep(\'' + g.id + "')\">เพิ่ม</button>" +
         "  </div>" +
         "</div>"
       );
@@ -98,27 +98,27 @@ function renderRecords() {
     .join("");
 }
 
-function exportData() {
-  document.getElementById("jsonArea").value = JSON.stringify(records, null, 2);
+function exportJsonData() {
+  document.getElementById("jsonInput").value = JSON.stringify(goalItems, null, 2);
 }
 
-function importData() {
+function importJsonData() {
   try {
-    const parsed = JSON.parse(document.getElementById("jsonArea").value);
+    const parsed = JSON.parse(document.getElementById("jsonInput").value);
     if (!Array.isArray(parsed)) return;
-    records = parsed
+    goalItems = parsed
       .filter((x) => x && typeof x.title === "string" && x.title.trim())
       .map((x, idx) => ({
         id: String(x.id || Date.now() + "-" + idx),
         title: x.title.trim(),
-        target: Math.max(1, Number(x.target) || 1),
-        done: Math.max(0, Number(x.done) || 0)
+        total: Math.max(1, Number(x.total) || 1),
+        completed: Math.max(0, Number(x.completed) || 0)
       }));
-    saveRecords();
-    renderRecords();
+    persistGoals();
+    drawGoals();
   } catch (_) {
-    // Ignore malformed JSON
+    // Ignore invalid JSON
   }
 }
 
-renderRecords();
+drawGoals();
