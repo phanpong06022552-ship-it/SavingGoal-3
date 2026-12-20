@@ -1,0 +1,26 @@
+{
+  "name": "saving-planner-app",
+  "displayName": "SavingPlanner",
+  "version": "1.0.0",
+  "description": "Android savings planner app built with Cordova and GitHub Actions",
+  "main": "index.js",
+  "scripts": {
+    "test": "node -e \"JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('JSON OK');\""
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "savings",
+    "android"
+  ],
+  "author": "Developer",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "cordova": "^12.0.1",
+    "cordova-android": "^13.0.0"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ]
+  }
+}
