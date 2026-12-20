@@ -1,98 +1,96 @@
-const STORAGE_KEY = "saving_goal_items_v1";
-let items = readStorage();
+const STORAGE_KEY = "goal_tracker_data_v1";
+let records = loadRecords();
 
-function readStorage() {
+function loadRecords() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const data = raw ? JSON.parse(raw) : [];
-    return Array.isArray(data) ? data : [];
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch (_) {
     return [];
   }
 }
 
-function writeStorage() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+function saveRecords() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
 }
 
-function escapeText(value) {
-  return String(value)
+function escapeHtml(text) {
+  return String(text)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
 
-document.getElementById("goalForm").addEventListener("submit", function (event) {
-  event.preventDefault();
-  const titleInput = document.getElementById("goalTitle");
-  const targetInput = document.getElementById("goalTarget");
+document.getElementById("goalForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const titleEl = document.getElementById("titleInput");
+  const targetEl = document.getElementById("targetInput");
 
-  const title = titleInput.value.trim();
-  const target = Number(targetInput.value);
+  const title = titleEl.value.trim();
+  const target = Number(targetEl.value);
 
-  if (!title || !Number.isFinite(target) || target <= 0) {
-    return;
-  }
+  if (!title || !Number.isFinite(target) || target <= 0) return;
 
-  items.unshift({
+  records.unshift({
     id: String(Date.now()),
     title,
     target,
-    current: 0
+    done: 0
   });
 
-  writeStorage();
-  renderList();
-  titleInput.value = "";
-  targetInput.value = "";
+  saveRecords();
+  renderRecords();
+  titleEl.value = "";
+  targetEl.value = "";
 });
 
-function addProgress(id) {
-  const input = document.getElementById("add-" + id);
+function incrementProgress(id) {
+  const input = document.getElementById("inc-" + id);
   if (!input) return;
-  const amount = Number(input.value);
-  if (!Number.isFinite(amount) || amount <= 0) return;
+  const delta = Number(input.value);
+  if (!Number.isFinite(delta) || delta <= 0) return;
 
-  const item = items.find((g) => g.id === id);
+  const item = records.find((r) => r.id === id);
   if (!item) return;
 
-  item.current = Number(item.current || 0) + amount;
+  item.done = Number(item.done || 0) + delta;
   input.value = "";
-  writeStorage();
-  renderList();
+  saveRecords();
+  renderRecords();
 }
 
-function removeGoal(id) {
-  items = items.filter((g) => g.id !== id);
-  writeStorage();
-  renderList();
+function removeItem(id) {
+  records = records.filter((r) => r.id !== id);
+  saveRecords();
+  renderRecords();
 }
 
-function renderList() {
-  const container = document.getElementById("goalList");
-  if (!items.length) {
-    container.innerHTML = '<div class="card empty">ยังไม่มีรายการเป้าหมาย</div>';
+function renderRecords() {
+  const area = document.getElementById("listArea");
+  if (!records.length) {
+    area.innerHTML = '<div class="card empty">ยังไม่มีเป้าหมาย</div>';
     return;
   }
 
-  container.innerHTML = items
-    .map((g) => {
-      const current = Number(g.current) || 0;
-      const target = Math.max(1, Number(g.target) || 1);
-      const pct = Math.min(100, Math.max(0, (current / target) * 100));
+  area.innerHTML = records
+    .map((r) => {
+      const done = Number(r.done) || 0;
+      const target = Math.max(1, Number(r.target) || 1);
+      const pct = Math.min(100, Math.max(0, (done / target) * 100));
 
       return (
         '<div class="card">' +
-        '  <div class="goal-row-top">' +
-        '    <h3 class="goal-title">' + escapeText(g.title) + "</h3>" +
-        '    <button type="button" class="btn danger" onclick="removeGoal(\'' + g.id + "')\">ลบ</button>" +
+        '  <div class="item-top">' +
+        '    <h3 class="item-title">' + escapeHtml(r.title) + "</h3>" +
+        '    <button type="button" class="btn danger" onclick="removeItem(\'' + r.id + "')\">ลบ</button>" +
         "  </div>" +
-        '  <p class="goal-progress-text">' + current.toLocaleString() + " / " + target.toLocaleString() + " (" + pct.toFixed(0) + "%)</p>" +
-        '  <div class="bar-bg"><div class="bar-fill" style="width:' + pct.toFixed(0) + '%"></div></div>' +
-        '  <div class="update-row">' +
-        '    <input type="number" id="add-' + g.id + '" min="0.01" step="any" placeholder="เพิ่มยอด" />' +
-        '    <button type="button" class="btn primary small" onclick="addProgress(\'' + g.id + "')\">เพิ่ม</button>" +
+        '  <p class="item-status">' + done + " / " + target + " (" + pct.toFixed(0) + "%)</p>" +
+        '  <div class="progress-track"><div class="progress-fill" style="width:' + pct.toFixed(0) + '%"></div></div>' +
+        '  <div class="row">' +
+        '    <input type="number" id="inc-' + r.id + '" min="0.01" step="any" placeholder="เพิ่มความคืบหน้า" />' +
+        '    <button type="button" class="btn primary small" onclick="incrementProgress(\'' + r.id + "')\">เพิ่ม</button>" +
         "  </div>" +
         "</div>"
       );
@@ -100,27 +98,27 @@ function renderList() {
     .join("");
 }
 
-function exportJson() {
-  document.getElementById("jsonBox").value = JSON.stringify(items, null, 2);
+function exportData() {
+  document.getElementById("jsonArea").value = JSON.stringify(records, null, 2);
 }
 
-function importJson() {
+function importData() {
   try {
-    const parsed = JSON.parse(document.getElementById("jsonBox").value);
+    const parsed = JSON.parse(document.getElementById("jsonArea").value);
     if (!Array.isArray(parsed)) return;
-    items = parsed
+    records = parsed
       .filter((x) => x && typeof x.title === "string" && x.title.trim())
-      .map((x, index) => ({
-        id: String(x.id || Date.now() + "-" + index),
+      .map((x, idx) => ({
+        id: String(x.id || Date.now() + "-" + idx),
         title: x.title.trim(),
         target: Math.max(1, Number(x.target) || 1),
-        current: Math.max(0, Number(x.current) || 0)
+        done: Math.max(0, Number(x.done) || 0)
       }));
-    writeStorage();
-    renderList();
+    saveRecords();
+    renderRecords();
   } catch (_) {
-    // Invalid JSON ignored safely
+    // Ignore malformed JSON
   }
 }
 
-renderList();
+renderRecords();
