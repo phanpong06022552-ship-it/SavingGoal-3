@@ -1,8 +1,8 @@
 {
-  "name": "goal-tracker-app",
-  "displayName": "GoalTracker",
+  "name": "progress-tracker-app",
+  "displayName": "ProgressTracker",
   "version": "1.0.0",
-  "description": "Simple Android goal tracker app",
+  "description": "Simple Android goal progress tracker",
   "main": "index.js",
   "scripts": {
     "test": "node -e \"console.log('ok')\""
