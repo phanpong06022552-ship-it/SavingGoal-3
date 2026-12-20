@@ -1,8 +1,8 @@
 {
-  "name": "saving-goal-app",
-  "displayName": "SavingGoal",
+  "name": "goal-tracker-app",
+  "displayName": "GoalTracker",
   "version": "1.0.0",
-  "description": "Simple goal tracker Android app",
+  "description": "Simple Android goal tracker app",
   "main": "index.js",
   "scripts": {
     "test": "node -e \"console.log('ok')\""
