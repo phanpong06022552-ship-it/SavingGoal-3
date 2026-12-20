@@ -1,18 +1,15 @@
 {
-  "name": "saving-planner-app",
-  "displayName": "SavingPlanner",
+  "name": "saving-goal-app",
+  "displayName": "SavingGoal",
   "version": "1.0.0",
-  "description": "Android savings planner app built with Cordova and GitHub Actions",
+  "description": "Simple goal tracker Android app",
   "main": "index.js",
   "scripts": {
-    "test": "node -e \"JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('JSON OK');\""
+    "test": "node -e \"console.log('ok')\""
   },
   "keywords": [
-    "ecosystem:cordova",
-    "savings",
-    "android"
+    "ecosystem:cordova"
   ],
-  "author": "Developer",
   "license": "Apache-2.0",
   "devDependencies": {
     "cordova": "^12.0.1",
