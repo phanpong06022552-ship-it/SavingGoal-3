@@ -3,38 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SavingGoal</title>
+  <title>GoalTracker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
     <header class="header">
-      <h1>SavingGoal</h1>
-      <p>บันทึกเป้าหมายและความคืบหน้า</p>
+      <h1>GoalTracker</h1>
+      <p>บันทึกเป้าหมายและรายการความคืบหน้า</p>
     </header>
 
     <section class="card">
-      <h2>เพิ่มเป้าหมาย</h2>
+      <h2>สร้างเป้าหมาย</h2>
       <form id="goalForm">
-        <label for="goalTitle">ชื่อเป้าหมาย</label>
-        <input id="goalTitle" type="text" placeholder="เช่น หนังสือ, อุปกรณ์เรียน" required />
+        <label for="titleInput">ชื่อเป้าหมาย</label>
+        <input id="titleInput" type="text" placeholder="เช่น อ่านหนังสือ 12 เล่ม, ฝึกเขียนโค้ด" required />
 
-        <label for="goalTarget">ยอดเป้าหมาย</label>
-        <input id="goalTarget" type="number" min="1" step="any" placeholder="1000" required />
+        <label for="targetInput">ค่าเป้าหมายรวม</label>
+        <input id="targetInput" type="number" min="1" step="any" placeholder="100" required />
 
-        <button type="submit" class="btn primary">บันทึกเป้าหมาย</button>
+        <button type="submit" class="btn primary">เพิ่มเป้าหมาย</button>
       </form>
     </section>
 
-    <section id="goalList" class="list"></section>
+    <section id="listArea" class="list"></section>
 
     <section class="card">
-      <h2>ข้อมูล JSON</h2>
-      <div class="actions-row">
-        <button type="button" class="btn secondary" onclick="exportJson()">ส่งออก JSON</button>
-        <button type="button" class="btn secondary" onclick="importJson()">นำเข้า JSON</button>
+      <h2>สำรอง / นำเข้าข้อมูล (JSON)</h2>
+      <div class="row">
+        <button type="button" class="btn secondary" onclick="exportData()">ส่งออก JSON</button>
+        <button type="button" class="btn secondary" onclick="importData()">นำเข้า JSON</button>
       </div>
-      <textarea id="jsonBox" rows="5" placeholder='[{"id":"1","title":"หนังสือ","target":500,"current":100}]'></textarea>
+      <textarea id="jsonArea" rows="5" placeholder='[{"id":"1","title":"อ่านหนังสือ","target":10,"done":2}]'></textarea>
     </section>
   </main>
 
