@@ -5,8 +5,8 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #f4f6f8;
-  color: #1e293b;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .container {
@@ -16,7 +16,7 @@ body {
 }
 
 .header {
-  background: #0f766e;
+  background: #1d4ed8;
   color: #ffffff;
   padding: 18px;
   border-radius: 12px;
@@ -39,7 +39,7 @@ body {
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 14px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .card h2 {
@@ -75,13 +75,13 @@ textarea {
 }
 
 .btn.primary {
-  background: #0f766e;
+  background: #1d4ed8;
   color: #ffffff;
 }
 
 .btn.secondary {
   background: #e2e8f0;
-  color: #1e293b;
+  color: #0f172a;
 }
 
 .btn.danger {
@@ -104,25 +104,25 @@ textarea {
   margin-bottom: 14px;
 }
 
-.goal-row-top {
+.item-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
 }
 
-.goal-title {
+.item-title {
   margin: 0;
   font-size: 1rem;
 }
 
-.goal-progress-text {
+.item-status {
   margin: 8px 0;
   font-size: 0.9rem;
   color: #334155;
 }
 
-.bar-bg {
+.progress-track {
   width: 100%;
   height: 10px;
   background: #e2e8f0;
@@ -131,23 +131,22 @@ textarea {
   margin-bottom: 10px;
 }
 
-.bar-fill {
+.progress-fill {
   height: 100%;
-  background: #0f766e;
+  background: #1d4ed8;
 }
 
-.update-row,
-.actions-row {
+.row {
   display: flex;
   gap: 8px;
 }
 
-.update-row input {
+.row input {
   margin-bottom: 0;
   flex: 1;
 }
 
-.actions-row {
+.row {
   margin-bottom: 10px;
 }
 
